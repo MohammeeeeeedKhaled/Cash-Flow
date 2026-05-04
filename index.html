@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CashFlow</title>
+    <link rel="stylesheet" href="Styles/index.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar" id="nav">
+      <div class="navbar-logo">
+        <img src="resources/logo.png" alt="Logo" />
+        Ca$hFlow
+      </div>
+      <nav class="navbar-menu">
+        <a href="#nav">Home</a>
+        <a href="#features">Features</a>
+        <a href="#team">About us</a>
+      </nav>
+      <a href="sign_up_in.php" class="navbar-signin">Sign In</a>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero-text">
+        <h1>Manage Your money easily Like no before</h1>
+        <p>
+          CashFlow is an expense tracker app which helps you monitor and manage
+          your incomes and expenses <br />
+          stay in control of your balance
+        </p>
+        <div class="hero-buttons">
+          <a href="sign_up_in.php" class="btn btn-primary">Get Started</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="resources/index_Pics/main_back.png" alt="Phone Mockup" />
+      </div>
+    </section>
+    <!-- Features Section-->
+    <section class="features" id="features">
+      <h2>Features</h2>
+      <div class="feature-cards">
+        <div class="card">
+          <img src="resources/index_Pics/dollar.png" alt="Icon" />
+          <h3>Income and Expenses</h3>
+          <p>
+            Our app let you add any new incomes to your account or any expenses
+            easily with no effort
+          </p>
+        </div>
+        <div class="card">
+          <img src="resources/index_Pics/history.png" alt="Icon" />
+          <h3>Transaction History</h3>
+          <p>
+            keep track of all your incomes and expenses on your various accounts
+          </p>
+        </div>
+        <div class="card">
+          <img src="resources/index_Pics/pie-chart.svg" alt="Icon" />
+          <h3>Analysis and Insights</h3>
+          <p>
+            Gain fast insights and analyse your income and expenses from a
+            highly precise generated graphs just for you
+          </p>
+        </div>
+      </div>
+    </section>
+    <!-- Team Section -->
+    <section class="team-section" id="team">
+      <h2>Meet The Team</h2>
+      <div class="slider-container">
+        <button class="arrow left">&#9664;</button>
+        <div class="slider">
+          <div class="card">
+            <img src="resources/index_Pics/Our_photos/P1.webp" alt="Team Member 1" />
+            <h3>Mohammed Abdelaziz</h3>
+            <p>CEO</p>
+          </div>
+          <div class="card">
+            <img src="resources/index_Pics/Our_photos/P1.webp" alt="Team Member 2" />
+            <h3>Ammar Nofal</h3>
+            <p>CEO</p>
+          </div>
+          <div class="card">
+            <img src="resources/index_Pics/Our_photos/P1.webp" alt="Team Member 3" />
+            <h3>Abdelrahman Hossam</h3>
+            <p>Lead Developer</p>
+          </div>
+          <div class="card">
+            <img src="resources/index_Pics/Our_photos/P1.webp" alt="Team Member 4" />
+            <h3>Mohammed Soliman</h3>
+            <p>Leader</p>
+          </div>
+          <div class="card">
+            <img src="resources/index_Pics/Our_photos/P1.webp" alt="Team Member 5" />
+            <h3>Mohammed Khaled</h3>
+            <p>Leader</p>
+          </div>
+        </div>
+        <button class="arrow right">&#9654;</button>
+      </div>
+    </section>
+    <footer class="footer">
+      <div class="footer-content">
+        <h2>CashFlow</h2>
+        <p>
+          CashFlow is an expense tracker app which helps you monitor and manage
+          your incomes and expenses stay in control of your balance
+        </p>
+        <div class="social-icons">
+          <a href=""><i class="fa-brands fa-google-plus-g"></i
+          ></a>
+          <a href=""><i class="fa-brands fa-facebook-f"></i></a>
+          <a href=""><i class="fa-brands fa-github"></i></a>
+          <a href=""><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy;2024 <a href="#">CashFlow</a></p>
+        <ul class="footer-menu">
+          <li><a href="#nav">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#team">About us</a></li>
+        </ul>
+      </div>
+    </footer>
+
+    <script>
+      const slider = document.querySelector(".slider");
+      const leftArrow = document.querySelector(".arrow.left");
+      const rightArrow = document.querySelector(".arrow.right");
+
+      let currentIndex = 0;
+      const cardWidth = document.querySelector(".card").offsetWidth;
+
+      function updateSlider() {
+        slider.style.transform = `translateX(-${currentIndex * 33.33}%)`;
+        leftArrow.style.display = currentIndex === 0 ? "none" : "block";
+        rightArrow.style.display = currentIndex >= 2 ? "none" : "block";
+      }
+
+      leftArrow.addEventListener("click", function () {
+        if (currentIndex > 0) {
+          currentIndex--;
+          updateSlider();
+        }
+      });
+
+      rightArrow.addEventListener("click", function () {
+        if (currentIndex < 2) {
+          currentIndex++;
+          updateSlider();
+        }
+      });
+
+      updateSlider();
+    </script>
+  </body>
+</html>
